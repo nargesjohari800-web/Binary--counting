@@ -17,21 +17,21 @@ function updateDigits(str) { const box = document.getElementById('digits'); if (
 document.getElementById('convertBtn').onclick = () => {
     let v = document.getElementById('inputValue').value.trim();
     let f = parseInt(baseFrom.value), t = parseInt(baseTo.value);
-    let dec = parseInt(v, f); if (isNaN(dec)) return document.getElementById('resultBase').innerText = 'ورودی نامعتبر';
-    let r = dec.toString(t).toUpperCase(); document.getElementById('resultBase').innerText = 'نتیجه: ' + r;
+    let dec = parseInt(v, f); if (isNaN(dec)) return document.getElementById('resultBase').innerText = 'Invalid input';
+    let r = dec.toString(t).toUpperCase(); document.getElementById('resultBase').innerText = 'Result: ' + r;
 };
 
 // Calculator
 const calc = document.getElementById('calcBtn').onclick = () => {
     let a = parseFloat(calcA.value), b = parseFloat(calcB.value), op = calcOp.value, r;
-    if (op == '+') r = a + b; else if (op == '-') r = a - b; else if (op == '*') r = a * b; else if (op == '/') r = b ? a / b : 'خطا'; else if (op == '%') r = a % b; else r = Math.pow(a, b);
-    document.getElementById('resultCalc').innerText = 'نتیجه: ' + r;
+    if (op == '+') r = a + b; else if (op == '-') r = a - b; else if (op == '*') r = a * b; else if (op == '/') r = b ? a / b : 'Error'; else if (op == '%') r = a % b; else r = Math.pow(a, b);
+    document.getElementById('resultCalc').innerText = 'Result: ' + r;
 };
 
 // Char to bin
 document.getElementById('charToBin').onclick = () => {
     let t = charInput.value; let bin = t.split('').map(ch => ch.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
-    resultChar.innerText = 'نتیجه: ' + bin;
+    resultChar.innerText = 'Result: ' + bin;
 };
 
 // Binary Counter
@@ -132,4 +132,5 @@ bases.forEach(b => {
 // پیش‌فرض
 baseFrom.value = 10;
 baseTo.value = 2;
+
 // 
